@@ -2,11 +2,11 @@
 
 This library provides an abstraction layer for template engines.
 
-![PHP version](https://img.shields.io/badge/PHP-%5E8.3-blue?style=flat-square&color=777BB4)
+![PHP version](https://img.shields.io/badge/PHP-%5E8.5-blue?style=flat-square&color=777BB4)
 [![License](https://img.shields.io/packagist/l/ceus-media/template-abstraction.svg?style=flat-square)](https://packagist.org/packages/ceus-media/template-abstraction)
 ![PHPStan level](https://img.shields.io/badge/PHPStan_level-max+strict-darkgreen?style=flat-square)
 
-![Branch](https://img.shields.io/badge/Branch-0.6.x-blue?style=flat-square)
+![Branch](https://img.shields.io/badge/Branch-0.7.x-blue?style=flat-square)
 ![Release](https://img.shields.io/badge/Release-0.6.0-blue?style=flat-square)
 [![Package version](http://img.shields.io/packagist/v/ceus-media/template-abstraction.svg?style=flat-square)](https://packagist.org/packages/ceus-media/template-abstraction)
 
