@@ -148,9 +148,13 @@ class Environment
 	public function registerEnginesByConfigFile( string $filePath, bool $enabled = TRUE ): self
 	{
 		$reader		= new IniReader( $filePath );
-		foreach( $reader->getSections() as $engineKey ){
+		/** @var array<string> $engineKeys */
+		$engineKeys	= $reader->getSections();
+		foreach( $engineKeys as $engineKey ){
 			$engine	= new Engine( $engineKey, $reader->getProperty( $engineKey, 'adapterClass' ) );
-			foreach( $reader->getProperties( $engineKey ) as $key => $value ){
+			/** @var array<string,string> $properties */
+			$properties	= $reader->getProperties( $engineKey );
+			foreach( $properties as $key => $value ){
 				switch( $key ){
 					case 'identifier':
 						$engine->setIdentifier( $value );

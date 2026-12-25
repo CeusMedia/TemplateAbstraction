@@ -170,24 +170,9 @@ abstract class AdapterAbstract implements AdapterInterface
 	{
 		$result	= preg_replace( $this->factory->patternType, '', $content );
 		if( NULL === $result ){
-			$errorNr = preg_last_error();
-			if( version_compare( phpversion(), "8", '>=' ) )
-				$errorMsg	= preg_last_error_msg();
-			else{
-				$pregConstantsOnReplace = [
-					0	=> 'PREG_NO_ERROR',
-					1	=> 'PREG_INTERNAL_ERROR',
-					2	=> 'PREG_BACKTRACK_LIMIT_ERROR',
-					3	=> 'PREG_RECURSION_LIMIT_ERROR',
-					4	=> 'PREG_BAD_UTF8_ERROR',
-					5	=> 'PREG_BAD_UTF8_OFFSET_ERROR',
-					6	=> 'PREG_JIT_STACKLIMIT_ERROR',
-				];
-				$errorMsg	= $pregConstantsOnReplace[$errorNr];
-			}
-			throw new RuntimeException( vsprintf( 'Removing identifier failed: %s', [
-				$errorMsg,
-				$errorNr,
+			throw new RuntimeException( vsprintf( 'Removing identifier failed: %s (%d)', [
+				preg_last_error_msg(),
+				preg_last_error(),
 			] ) );
 		}
 		return $result;

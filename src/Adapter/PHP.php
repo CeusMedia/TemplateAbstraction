@@ -48,6 +48,7 @@ class PHP extends AdapterAbstract
 	 *	@throws		IoException						if set file source is not existing
 	 *	@throws		RuntimeException				if set file source is not readable
 	 *	@throws		RuntimeException				if errors occurred during template execution
+	 *	@throws		RuntimeException				if template returned something else than a string
 	 */
 	public function render(): string
 	{
@@ -77,6 +78,8 @@ class PHP extends AdapterAbstract
 					throw new RuntimeException( (string) $buffer );
 			}
 		}
+		if( !is_string( $content ) )
+			throw new RuntimeException( 'Template file \''.$filePath.'\' did not return a string' );
 		return $this->removeTypeIdentifier( $content );
 	}
 }

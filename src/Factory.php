@@ -155,7 +155,7 @@ class Factory
 	 *	@throws		RuntimeException	if adapter for given type is not existing
 	 *	@throws		ReflectionException	if adapter for given type is not existing
 	 */
-	public function newTemplate( string $engineKey, string $filePath = NULL, array $data = [] ): AdapterInterface
+	public function newTemplate( string $engineKey, ?string $filePath = NULL, array $data = [] ): AdapterInterface
 	{
 		$engine			= $this->environment->getEngine( $engineKey );
 		$adapterClass	= $engine->getAdapterClass();

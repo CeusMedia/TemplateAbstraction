@@ -58,7 +58,8 @@ class H2O extends AdapterAbstract
 		];
 
 		$engine		= new H2oEngine( $this->sourceFile, $options );
-		$content	= $engine->render();
+		/** @var string $content */
+		$content	= $engine->render( $this->data );
 		return $this->removeTypeIdentifier( $content );
 	}
 }
